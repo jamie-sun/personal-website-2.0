@@ -10,18 +10,18 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "latest",
-    "@tailwindcss/vite": "^4",
-    "astro": "latest",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sass": "^1.94.1",
-    "tailwindcss": "^4"
+    "@astrojs/react": "^7.1.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^2.2.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "latest",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "typescript": "^5"
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
   }
 }
