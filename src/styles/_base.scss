@@ -1,5 +1,9 @@
 html {
   scroll-padding-top: var(--header-height);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 // Hide scrollbars everywhere

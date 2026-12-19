@@ -2,9 +2,9 @@
 import styles from "./Header.module.scss";
 import Logo from "@/icons/logo.svg";
 import HeaderMenu from "./HeaderMenu.astro";
+import { links } from "./links";
 ---
 
-<!-- Overlay: blended copy of the header that flips to black text over [data-header-dark] elements -->
 <div
   id="header-overlay"
   aria-hidden="true"
@@ -12,14 +12,34 @@ import HeaderMenu from "./HeaderMenu.astro";
   data-over-colour-class={styles.headerOverColour}
 >
   <div class={`container-large ${styles.container}`}>
-    <div class={styles.logoLink}>
+    <div class={styles.logoLink} data-colour>
       <Logo class={styles.logo} />
     </div>
     <HeaderMenu decorative />
   </div>
 </div>
 
-<header class={`teal-shadow ${styles.header} ${styles.headerMain}`}>
+<div
+  id="mobile-menu"
+  class={styles.mobileMenu}
+  data-open-class={styles.menuOpen}
+  data-on-dark-class={styles.onDark}
+  inert
+>
+  <nav aria-label="Main">
+    <ul>
+      {[{ label: "home", href: "#home" }, ...links].map(({ label, href }) => (
+        <li>
+          <a href={href} data-colour>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<header id="header-main" class={`teal-shadow ${styles.header} ${styles.headerMain}`}>
   <div class={`container-large ${styles.container}`}>
     <a href="/" class={styles.logoLink} aria-label="Home">
       <Logo class={styles.logo} />
@@ -30,17 +50,79 @@ import HeaderMenu from "./HeaderMenu.astro";
 
 <script>
   const overlay = document.getElementById("header-overlay");
-  if (overlay) {
+  const header = document.getElementById("header-main");
+  const menu = document.getElementById("mobile-menu");
+  const burger = document.querySelector<HTMLButtonElement>("[data-burger]");
+
+  if (overlay && header) {
     const overClass = overlay.dataset.overColourClass ?? "";
+    const isOverDark = (top: number, bottom: number) =>
+      Array.from(document.querySelectorAll("[data-header-dark]")).some((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top < bottom && rect.bottom > top;
+      });
+
+    const onDarkClass = menu?.dataset.onDarkClass ?? "";
+    const ownLayers = [overlay, header, menu].filter((el): el is HTMLElement => !!el);
+    const colourItems = (container: HTMLElement) => {
+      container.querySelectorAll<HTMLElement>("[data-colour]").forEach((item) => {
+        const rect = item.getBoundingClientRect();
+        if (!rect.width) return; // hidden at this screen size
+        const behind = document
+          .elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+          .find((el) => !ownLayers.some((layer) => layer.contains(el)));
+        item.classList.toggle(onDarkClass, !!behind?.closest(".theme-dark"));
+      });
+    };
+
     const check = () => {
       const headerHeight = overlay.offsetHeight || 75;
-      const isOver = Array.from(document.querySelectorAll("[data-header-dark]")).some((el) => {
-        const rect = el.getBoundingClientRect();
-        return rect.top < headerHeight && rect.bottom > 0;
-      });
-      overlay.classList.toggle(overClass, isOver);
+      const isOver = isOverDark(0, headerHeight);
+
+      header.classList.toggle(overClass, isOver); // dark underline and shadow over teal
+      colourItems(overlay);
+      if (menu?.classList.contains(menu.dataset.openClass ?? "")) colourItems(menu);
     };
     window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
     check();
+
+    if (menu && burger) {
+      const openClass = menu.dataset.openClass ?? "";
+      const setOpen = (open: boolean) => {
+        [menu, header, overlay].forEach((el) => el.classList.toggle(openClass, open));
+        menu.inert = !open;
+        burger.setAttribute("aria-expanded", String(open));
+        burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        check();
+      };
+      const isOpen = () => menu.classList.contains(openClass);
+
+      burger.addEventListener("click", () => setOpen(!isOpen()));
+      document.addEventListener("click", (e) => {
+        const target = e.target as Node;
+        if (isOpen() && !menu.contains(target) && !burger.contains(target)) setOpen(false);
+      });
+
+      menu.addEventListener("click", (e) => {
+        const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link) return;
+        const section = document.querySelector(link.hash);
+        if (!section) return;
+        e.preventDefault();
+        setOpen(false);
+        section.scrollIntoView();
+        history.pushState(null, "", link.hash);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen()) {
+          setOpen(false);
+          burger.focus();
+        }
+      });
+      window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+        if (e.matches) setOpen(false);
+      });
+    }
   }
 </script>

@@ -23,4 +23,8 @@
 
   // Layout
   --header-height: 75px;
+
+  @media (max-width: 767px) {
+    --header-height: 65px;
+  }
 }

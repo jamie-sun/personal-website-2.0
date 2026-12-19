@@ -1,0 +1,7 @@
+{
+  // The Prettier extension skips .astro files unless they are listed here.
+  "prettier.documentSelectors": ["**/*.astro"],
+  "[astro]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
