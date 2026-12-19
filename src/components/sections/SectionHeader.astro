@@ -1,0 +1,16 @@
+---
+// Heading + subtitle shared by every section. Renders nothing when both are empty.
+interface Props {
+  heading?: string;
+  subtitle?: string;
+}
+
+const { heading, subtitle } = Astro.props;
+---
+
+{(heading || subtitle) && (
+  <div class="section-header">
+    {heading && <h1>{heading}</h1>}
+    {subtitle && <h4 class="subtitle">{subtitle}</h4>}
+  </div>
+)}

@@ -1,6 +1,6 @@
 ---
 import styles from "./Header.module.scss";
-import Logo from "@/components/icons/Logo";
+import Logo from "@/icons/logo.svg";
 import HeaderMenu from "./HeaderMenu.astro";
 ---
 
@@ -13,7 +13,7 @@ import HeaderMenu from "./HeaderMenu.astro";
 >
   <div class={`container-large ${styles.container}`}>
     <div class={styles.logoLink}>
-      <Logo className={styles.logo} />
+      <Logo class={styles.logo} />
     </div>
     <HeaderMenu decorative />
   </div>
@@ -22,7 +22,7 @@ import HeaderMenu from "./HeaderMenu.astro";
 <header class={`teal-shadow ${styles.header} ${styles.headerMain}`}>
   <div class={`container-large ${styles.container}`}>
     <a href="/" class={styles.logoLink} aria-label="Home">
-      <Logo className={styles.logo} />
+      <Logo class={styles.logo} />
     </a>
     <HeaderMenu />
   </div>

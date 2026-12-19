@@ -30,3 +30,8 @@
     text-align: center;
   }
 }
+
+// Space between the optional section header and the cards
+:global(.section-header) + .achievements {
+  margin-top: var(--spacing-med);
+}

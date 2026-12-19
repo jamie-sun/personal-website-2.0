@@ -2,16 +2,15 @@
 import "@/styles/global.scss";
 import Header from "@/components/layout/Header/Header.astro";
 import Footer from "@/components/layout/Footer/Footer.astro";
+import { getSingleton } from "@/lib/content";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = "Jamie Sun | Software Developer",
-  description = "Software developer from New Zealand building eCommerce experiences on Shopify and beyond.",
-} = Astro.props;
+const settings = await getSingleton("settings");
+const { title = settings.seoTitle, description = settings.seoDescription } = Astro.props;
 ---
 
 <!doctype html>

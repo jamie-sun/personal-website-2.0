@@ -1,5 +1,9 @@
 ---
 import styles from "./Hero.module.scss";
+import { getSingleton } from "@/lib/content";
+
+const { name } = await getSingleton("settings");
+const { greeting, tagline } = await getSingleton("hero");
 ---
 
 <section class={`section theme-dark ${styles.hero}`}>
@@ -11,9 +15,9 @@ import styles from "./Hero.module.scss";
   <div class={`container ${styles.innerWrapper}`}>
     <div class="section-header">
       <h1>
-        Hi, I'm <span>Jamie Sun.</span>
+        {greeting} <span>{name}.</span>
       </h1>
-      <h3>and I build things on the internet</h3>
+      <h3>{tagline}</h3>
     </div>
   </div>
 </section>

@@ -1,12 +1,16 @@
 ---
 import styles from "./Achievements.module.scss";
-import achievementsData from "@/data/achievements";
+import { getSingleton } from "@/lib/content";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
+
+const { heading, subtitle, items } = await getSingleton("achievements");
 ---
 
 <section class={`section theme-light ${styles.section}`}>
   <div class="container">
+    <SectionHeader heading={heading} subtitle={subtitle} />
     <div class={styles.achievements}>
-      {achievementsData.map((achievement) => (
+      {items.map((achievement) => (
         <div data-header-dark>
           <h2>{achievement.number}</h2>
           <p>{achievement.description}</p>

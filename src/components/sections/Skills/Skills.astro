@@ -1,22 +1,46 @@
 ---
+import { Image } from "astro:assets";
+import type { SvgComponent } from "astro/types";
 import styles from "./Skills.module.scss";
-import skillsData from "@/data/skills";
+import { getSingleton, resolveImage } from "@/lib/content";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
+
+// Uploaded SVG icons, keyed by path ("/src/assets/skills/react/icon.svg"), as inline components.
+const svgIcons = import.meta.glob<SvgComponent>("/src/assets/skills/**/*.svg", {
+  eager: true,
+  import: "default",
+});
+
+const ICON_SIZE = 50;
+
+const { heading, subtitle, skills } = await getSingleton("skills");
 ---
 
 <section id="skills" class="section theme-mid">
   <div class="container">
-    <div class="section-header">
-      <h1>Skills</h1>
-      <h4 class="subtitle">Unlocked a fair set of technologies in my everyday workflow</h4>
-    </div>
+    <SectionHeader heading={heading} subtitle={subtitle} />
 
     <div class={styles.skills}>
-      {skillsData.map(({ name, icon: Icon }) => (
-        <div class={styles.skill}>
-          <Icon />
-          <span class={styles.skillName}>{name}</span>
-        </div>
-      ))}
+      {skills.map(({ name, icon }) => {
+        const Svg = svgIcons[icon];
+        return (
+          <div class={styles.skill}>
+            {Svg ? (
+              <Svg width={ICON_SIZE} height={ICON_SIZE} aria-hidden="true" />
+            ) : (
+              <Image
+                src={resolveImage(icon)}
+                alt=""
+                width={ICON_SIZE}
+                height={ICON_SIZE}
+                densities={[1, 2]}
+                class={styles.iconImage}
+              />
+            )}
+            <span class={styles.skillName}>{name.name}</span>
+          </div>
+        );
+      })}
     </div>
   </div>
 </section>

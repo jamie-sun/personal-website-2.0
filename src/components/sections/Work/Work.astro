@@ -1,7 +1,8 @@
 ---
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import projectsData from "@/data/work-projects";
+import { getSingleton, resolveImage } from "@/lib/content";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import ProjectList from "./ProjectList";
 import type { OptimizedImage, Project } from "./types";
 
@@ -15,21 +16,26 @@ const optimise = async (src: ImageMetadata, width: number): Promise<OptimizedIma
   };
 };
 
+// Projects render in the order they're dragged into in the admin.
+const work = await getSingleton("work");
+const { heading, subtitle } = work;
 const projects: Project[] = await Promise.all(
-  projectsData.map(async ({ desktopImage, mobileImage, ...rest }) => ({
-    ...rest,
-    desktopImage: await optimise(desktopImage, 1200),
-    mobileImage: mobileImage ? await optimise(mobileImage, 400) : undefined,
-  })),
+  work.projects.map(
+    async ({ name: { name }, url, tech, description, desktopImage, mobileImage }) => ({
+      name,
+      url: url ?? undefined,
+      tech: [...tech],
+      description: [...description],
+      desktopImage: await optimise(resolveImage(desktopImage), 1200),
+      mobileImage: mobileImage ? await optimise(resolveImage(mobileImage), 400) : undefined,
+    }),
+  ),
 );
 ---
 
 <section id="projects" class="section theme-light">
   <div class="container">
-    <div class="section-header">
-      <h1>Work</h1>
-      <h4 class="subtitle">Proud to work with the finest brands across Oceania</h4>
-    </div>
+    <SectionHeader heading={heading} subtitle={subtitle} />
     <ProjectList client:visible projects={projects} />
   </div>
 </section>

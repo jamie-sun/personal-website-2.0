@@ -1,11 +1,15 @@
 ---
 import styles from "./Footer.module.scss";
+import { getSingleton } from "@/lib/content";
 
+const { name } = await getSingleton("settings");
 const year = new Date().getFullYear();
 ---
 
 <section class={`section theme-dark ${styles.footer}`}>
   <div class="container">
-    <p>© {year} Jamie Sun</p>
+    <p>
+      © {year} {name}
+    </p>
   </div>
 </section>

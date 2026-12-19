@@ -1,0 +1,158 @@
+{
+  "heading": "Work",
+  "subtitle": "Proud to work with the finest brands across Oceania",
+  "projects": [
+    {
+      "name": {
+        "name": "Aje",
+        "slug": "aje"
+      },
+      "url": "https://aje.com",
+      "desktopImage": "/src/assets/projects/aje/desktopImage.png",
+      "mobileImage": "/src/assets/projects/aje/mobileImage.png",
+      "tech": [
+        "SASS",
+        "jQuery",
+        "Liquid",
+        "Shopify Plus"
+      ],
+      "description": [
+        "Australian fashion ecommerce project",
+        "Main developer building both the initial Aje website and their mini project Aje Athletica during project phases",
+        "Sole developer for the project as managed services",
+        "Site launch returned successful results in increasing conversion rate by 135% compared to their previous site",
+        "International sites for global regions including the US, AU and NZ"
+      ]
+    },
+    {
+      "name": {
+        "name": "B2B Order Agent",
+        "slug": "b2b-order-agent"
+      },
+      "desktopImage": "/src/assets/projects/b2b-order-agent/desktopImage.png",
+      "tech": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "description": [
+        "Internal B2B ordering platform for streamlining wholesale operations",
+        "Built custom order management workflows for business clients"
+      ]
+    },
+    {
+      "name": {
+        "name": "Bendon",
+        "slug": "bendon"
+      },
+      "url": "https://bendon.com",
+      "desktopImage": "/src/assets/projects/bendon/desktopImage.png",
+      "mobileImage": "/src/assets/projects/bendon/mobileImage.png",
+      "tech": [
+        "Liquid",
+        "Shopify Plus",
+        "SASS",
+        "JavaScript"
+      ],
+      "description": [
+        "New Zealand lingerie and intimate apparel brand",
+        "Full ecommerce rebuild on Shopify Plus platform"
+      ]
+    },
+    {
+      "name": {
+        "name": "Bondi Sands",
+        "slug": "bondi-sands"
+      },
+      "url": "https://bondisands.com.au",
+      "desktopImage": "/src/assets/projects/bondi-sands/desktopImage.png",
+      "mobileImage": "/src/assets/projects/bondi-sands/mobileImage.png",
+      "tech": [
+        "Liquid",
+        "Shopify Plus",
+        "SASS",
+        "Alpine.js"
+      ],
+      "description": [
+        "Australian self-tanning and skincare brand",
+        "Ecommerce development on Shopify Plus with multi-region support"
+      ]
+    },
+    {
+      "name": {
+        "name": "Life Pharmacy",
+        "slug": "life-pharmacy"
+      },
+      "url": "https://lifepharmacy.co.nz",
+      "desktopImage": "/src/assets/projects/life-pharmacy/desktopImage.png",
+      "mobileImage": "/src/assets/projects/life-pharmacy/mobileImage.png",
+      "tech": [
+        "Liquid",
+        "Shopify Plus",
+        "SASS",
+        "JavaScript"
+      ],
+      "description": [
+        "New Zealand's largest pharmacy retail chain",
+        "Large-scale Shopify Plus ecommerce development"
+      ]
+    },
+    {
+      "name": {
+        "name": "Moochi",
+        "slug": "moochi"
+      },
+      "url": "https://moochi.co.nz",
+      "desktopImage": "/src/assets/projects/moochi/desktopImage.png",
+      "mobileImage": "/src/assets/projects/moochi/mobileImage.png",
+      "tech": [
+        "Liquid",
+        "Shopify",
+        "SASS",
+        "JavaScript"
+      ],
+      "description": [
+        "New Zealand contemporary women's fashion brand",
+        "Custom Shopify theme development with bespoke design"
+      ]
+    },
+    {
+      "name": {
+        "name": "Victor Sports",
+        "slug": "victor-sports"
+      },
+      "desktopImage": "/src/assets/projects/victor-sports/desktopImage.png",
+      "mobileImage": "/src/assets/projects/victor-sports/mobileImage.png",
+      "tech": [
+        "Liquid",
+        "Shopify",
+        "SASS",
+        "JavaScript"
+      ],
+      "description": [
+        "Sports equipment and apparel ecommerce store",
+        "Custom Shopify theme with advanced product filtering"
+      ]
+    },
+    {
+      "name": {
+        "name": "Walker & Hall",
+        "slug": "walker-and-hall"
+      },
+      "url": "https://walkerandhall.co.nz",
+      "desktopImage": "/src/assets/projects/walker-and-hall/desktopImage.png",
+      "mobileImage": "/src/assets/projects/walker-and-hall/mobileImage.png",
+      "tech": [
+        "Liquid",
+        "Shopify Plus",
+        "SASS",
+        "JavaScript"
+      ],
+      "description": [
+        "New Zealand's iconic jewellery and watch retailer",
+        "Full Shopify Plus rebuild with custom jewellery configurator"
+      ]
+    }
+  ]
+}

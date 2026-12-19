@@ -1,0 +1,146 @@
+{
+  "heading": "Skills",
+  "subtitle": "Unlocked a fair set of technologies in my everyday workflow",
+  "skills": [
+    {
+      "name": {
+        "name": "Alpine.js",
+        "slug": "alpine"
+      },
+      "icon": "/src/assets/skills/alpine/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Figma",
+        "slug": "figma"
+      },
+      "icon": "/src/assets/skills/figma/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Flask",
+        "slug": "flask"
+      },
+      "icon": "/src/assets/skills/flask/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Git",
+        "slug": "git"
+      },
+      "icon": "/src/assets/skills/git/icon.svg"
+    },
+    {
+      "name": {
+        "name": "GitHub",
+        "slug": "github"
+      },
+      "icon": "/src/assets/skills/github/icon.svg"
+    },
+    {
+      "name": {
+        "name": "GraphQL",
+        "slug": "graphql"
+      },
+      "icon": "/src/assets/skills/graphql/icon.svg"
+    },
+    {
+      "name": {
+        "name": "HTML",
+        "slug": "html"
+      },
+      "icon": "/src/assets/skills/html/icon.svg"
+    },
+    {
+      "name": {
+        "name": "JavaScript",
+        "slug": "javascript"
+      },
+      "icon": "/src/assets/skills/javascript/icon.svg"
+    },
+    {
+      "name": {
+        "name": "JSON",
+        "slug": "json"
+      },
+      "icon": "/src/assets/skills/json/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Klaviyo",
+        "slug": "klaviyo"
+      },
+      "icon": "/src/assets/skills/klaviyo/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Liquid",
+        "slug": "liquid"
+      },
+      "icon": "/src/assets/skills/liquid/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Next.js",
+        "slug": "next"
+      },
+      "icon": "/src/assets/skills/next/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Postman",
+        "slug": "postman"
+      },
+      "icon": "/src/assets/skills/postman/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Python",
+        "slug": "python"
+      },
+      "icon": "/src/assets/skills/python/icon.svg"
+    },
+    {
+      "name": {
+        "name": "React",
+        "slug": "react"
+      },
+      "icon": "/src/assets/skills/react/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Sass",
+        "slug": "sass"
+      },
+      "icon": "/src/assets/skills/sass/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Tailwind",
+        "slug": "tailwind"
+      },
+      "icon": "/src/assets/skills/tailwind/icon.svg"
+    },
+    {
+      "name": {
+        "name": "TypeScript",
+        "slug": "typescript"
+      },
+      "icon": "/src/assets/skills/typescript/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Vite",
+        "slug": "vite"
+      },
+      "icon": "/src/assets/skills/vite/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Vue",
+        "slug": "vue"
+      },
+      "icon": "/src/assets/skills/vue/icon.svg"
+    }
+  ]
+}
