@@ -195,6 +195,24 @@ export default config({
       format: json,
       schema: {
         ...sectionHeader("Experience"),
+        jobs: fields.array(
+          fields.object({
+            company: fields.text({ label: "Company", validation: { isRequired: true } }),
+            role: fields.text({ label: "Role", validation: { isRequired: true } }),
+            years: fields.text({
+              label: "Years",
+              validation: { isRequired: true },
+            }),
+            description: fields.text({ label: "Description", multiline: true }),
+          }),
+          {
+            label: "Jobs",
+            description: "Drag to reorder: shown in this order, most recent first.",
+            itemLabel: (props) =>
+              [props.fields.company.value, props.fields.role.value].filter(Boolean).join(" · ") ||
+              "Job",
+          },
+        ),
       },
     }),
   },

@@ -1,12 +1,26 @@
 ---
+import styles from "./Experience.module.scss";
 import { getSingleton } from "@/lib/content";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
 
-const { heading, subtitle } = await getSingleton("experience");
+const { heading, subtitle, jobs } = await getSingleton("experience");
 ---
 
 <section id="experience" class="section theme-light">
   <div class="container">
     <SectionHeader heading={heading} subtitle={subtitle} />
+
+    <ul class={styles.jobs}>
+      {jobs.map(({ company, role, years, description }) => (
+        <li class={styles.job}>
+          <div class={styles.top}>
+            <h3 class={styles.company}>{company}</h3>
+            <p class={styles.period}>{years}</p>
+          </div>
+          <h4 class={styles.role}>{role}</h4>
+          {description && <p class={styles.description}>{description}</p>}
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

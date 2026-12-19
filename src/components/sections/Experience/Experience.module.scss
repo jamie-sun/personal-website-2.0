@@ -1,0 +1,64 @@
+.jobs {
+  margin-top: var(--spacing-med);
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xsmall);
+  padding-block: var(--spacing-med);
+
+  & + & {
+    border-top: 1px solid var(--colour-teal-light);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-xsmall) var(--spacing-small);
+}
+
+.company,
+.period {
+  font-size: 36px;
+  line-height: 110%;
+  color: var(--colour-teal);
+
+  @media (max-width: 767px) {
+    font-size: 22px;
+  }
+}
+
+.company {
+  font-weight: 400;
+}
+
+.period {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.role {
+  font-size: 32px;
+
+  @media (max-width: 767px) {
+    font-size: 20px;
+  }
+}
+
+.description {
+  font-size: 20px;
+  color: var(--colour-gray);
+  margin-top: var(--spacing-xsmall);
+
+  @media (max-width: 767px) {
+    font-size: 15px;
+  }
+}
