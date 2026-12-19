@@ -1,0 +1,59 @@
+html {
+  // Keep in-page anchor targets clear of the fixed header.
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  background: var(--colour-white);
+  color: var(--colour-black);
+  font-family: var(--font-larsseit), sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Sections and themes
+.section {
+  width: 100%;
+  padding: var(--spacing-xxlarge) var(--spacing-xlarge);
+}
+
+.theme-dark {
+  background: var(--colour-black);
+  color: var(--colour-white);
+}
+
+.theme-light {
+  background: var(--colour-white);
+  color: var(--colour-black);
+}
+
+.theme-mid {
+  background: var(--colour-light-gray);
+  color: var(--colour-black);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// Containers
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container-large {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-med);
+}
+
+// Utilities
+.teal-shadow {
+  box-shadow: 0 4px 4px var(--colour-teal-light);
+}

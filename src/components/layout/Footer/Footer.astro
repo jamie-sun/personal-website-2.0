@@ -1,9 +1,11 @@
 ---
 import styles from "./Footer.module.scss";
+
+const year = new Date().getFullYear();
 ---
 
 <section class={`section theme-dark ${styles.footer}`}>
   <div class="container">
-    <p>© 2024 Jamie Sun</p>
+    <p>© {year} Jamie Sun</p>
   </div>
 </section>

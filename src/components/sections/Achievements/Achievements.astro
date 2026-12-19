@@ -6,14 +6,12 @@ import achievementsData from "@/data/achievements";
 <section class={`section theme-light ${styles.section}`}>
   <div class="container">
     <div class={styles.achievements}>
-      {
-        achievementsData.map((achievement) => (
-          <div data-header-dark>
-            <h2>{achievement.number}</h2>
-            <p>{achievement.description}</p>
-          </div>
-        ))
-      }
+      {achievementsData.map((achievement) => (
+        <div data-header-dark>
+          <h2>{achievement.number}</h2>
+          <p>{achievement.description}</p>
+        </div>
+      ))}
     </div>
   </div>
 </section>

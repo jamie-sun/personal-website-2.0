@@ -3,7 +3,7 @@ import styles from "./Skills.module.scss";
 import skillsData from "@/data/skills";
 ---
 
-<section class="section theme-mid">
+<section id="skills" class="section theme-mid">
   <div class="container">
     <div class="section-header">
       <h1>Skills</h1>
@@ -11,14 +11,12 @@ import skillsData from "@/data/skills";
     </div>
 
     <div class={styles.skills}>
-      {
-        skillsData.map(({ name, icon: Icon }) => (
-          <div class={styles.skill}>
-            <Icon />
-            <span class={styles.skillName}>{name}</span>
-          </div>
-        ))
-      }
+      {skillsData.map(({ name, icon: Icon }) => (
+        <div class={styles.skill}>
+          <Icon />
+          <span class={styles.skillName}>{name}</span>
+        </div>
+      ))}
     </div>
   </div>
 </section>

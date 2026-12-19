@@ -52,7 +52,7 @@
 
   li {
     position: relative;
-    height: 75px;
+    height: var(--header-height);
     display: grid;
     place-content: center;
     cursor: pointer;
@@ -70,8 +70,20 @@
       transition: width 0.3s ease-in-out;
     }
 
-    &:hover::after {
+    &:hover::after,
+    &:has(a:focus-visible)::after {
       width: 80%;
+    }
+
+    // Stretch the link over the whole menu item so its full height is clickable
+    a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    a:focus-visible {
+      outline: none;
     }
   }
 }

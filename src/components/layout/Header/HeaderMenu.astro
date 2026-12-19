@@ -1,12 +1,29 @@
 ---
 import styles from "./Header.module.scss";
+
+interface Props {
+  /** The header overlay renders a visual copy of the menu: keep it out of tab order. */
+  decorative?: boolean;
+}
+
+const { decorative = false } = Astro.props;
+
+const links = [
+  { label: "about", href: "#about" },
+  { label: "projects", href: "#projects" },
+  { label: "skills", href: "#skills" },
+  { label: "experience", href: "#experience" },
+];
 ---
 
-<nav class={styles.nav}>
+<nav class={styles.nav} aria-hidden={decorative ? "true" : undefined}>
   <ul>
-    <li><span>about</span></li>
-    <li><span>projects</span></li>
-    <li><span>skills</span></li>
-    <li><span>experience</span></li>
+    {links.map(({ label, href }) => (
+      <li>
+        <a href={href} tabindex={decorative ? -1 : undefined}>
+          <span>{label}</span>
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>

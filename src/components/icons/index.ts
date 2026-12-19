@@ -1,8 +1,3 @@
-// Hero Icons
-export { default as HammerIcon } from "./Hero/HammerIcon";
-export { default as SettingsIcon } from "./Hero/SettingsIcon";
-export { default as WrenchIcon } from "./Hero/WrenchIcon";
-
 // Skills Icons
 export { default as AlpineIcon } from "./Skills/AlpineIcon";
 export { default as FigmaIcon } from "./Skills/FigmaIcon";

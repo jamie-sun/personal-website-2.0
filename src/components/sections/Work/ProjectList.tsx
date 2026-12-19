@@ -40,9 +40,7 @@ const ProjectList = ({ projects }: { projects: Project[] }) => {
         ))}
       </div>
 
-      {selected && (
-        <ProjectModal project={selected} onClose={handleClose} isClosing={closing} />
-      )}
+      {selected && <ProjectModal project={selected} onClose={handleClose} isClosing={closing} />}
     </>
   );
 };

@@ -7,14 +7,15 @@ import HeaderMenu from "./HeaderMenu.astro";
 <!-- Overlay: blended copy of the header that flips to black text over [data-header-dark] elements -->
 <div
   id="header-overlay"
+  aria-hidden="true"
   class={`${styles.header} ${styles.headerOverlay}`}
   data-over-colour-class={styles.headerOverColour}
 >
   <div class={`container-large ${styles.container}`}>
-    <div class={styles.logoLink} aria-label="Home">
+    <div class={styles.logoLink}>
       <Logo className={styles.logo} />
     </div>
-    <HeaderMenu />
+    <HeaderMenu decorative />
   </div>
 </div>
 

@@ -1,0 +1,12 @@
+// Larsseit: only the weights the site uses. Medium covers both 400 and 500.
+$larsseit-faces: (("LarsseitMedium", 400 500), ("LarsseitBold", 700), ("LarsseitExtraBold", 900));
+
+@each $file, $weight in $larsseit-faces {
+  @font-face {
+    font-family: "Larsseit";
+    src: url("/fonts/#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
+}

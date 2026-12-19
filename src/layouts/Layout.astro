@@ -1,7 +1,5 @@
 ---
-import "@/styles/tailwind.css";
-import "@/styles/fonts.scss";
-import "@/styles/globals.scss";
+import "@/styles/global.scss";
 import Header from "@/components/layout/Header/Header.astro";
 import Footer from "@/components/layout/Footer/Footer.astro";
 
@@ -22,11 +20,24 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="preload" href="/fonts/LarsseitMedium.otf" as="font" type="font/otf" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/LarsseitMedium.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/LarsseitExtraBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
   </head>
-  <body class="antialiased">
+  <body>
     <Header />
     <slot />
     <Footer />

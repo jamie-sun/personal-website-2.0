@@ -1,38 +1,19 @@
 ---
 import styles from "./Hero.module.scss";
-// import { HammerIcon, SettingsIcon, WrenchIcon } from "@/components/icons";
 ---
 
 <section class={`section theme-dark ${styles.hero}`}>
   <div>
     <div class={styles.gradientBg}></div>
     <div class={styles.grid}></div>
-    <!--
-      Disabled in the Next.js version too. To re-enable, uncomment these and the script below.
-      <div id="hero-glow" class={styles.glowElement}></div>
-      <WrenchIcon className={styles.wrenchIcon} />
-      <HammerIcon className={styles.hammerIcon} />
-      <SettingsIcon className={styles.settingsIcon} />
-    -->
   </div>
 
   <div class={`container ${styles.innerWrapper}`}>
     <div class="section-header">
-      <h1>Hi, I'm <span>Jamie Sun.</span></h1>
+      <h1>
+        Hi, I'm <span>Jamie Sun.</span>
+      </h1>
       <h3>and I build things on the internet</h3>
     </div>
   </div>
 </section>
-
-<!--
-<script>
-  const glow = document.getElementById("hero-glow");
-  if (glow) {
-    window.addEventListener("mousemove", (e) => {
-      const moveX = (e.clientX - window.innerWidth / 2) * 0.4;
-      const moveY = (e.clientY - window.innerHeight / 2) * 0.4;
-      glow.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    });
-  }
-</script>
--->
