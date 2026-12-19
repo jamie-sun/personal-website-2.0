@@ -1,0 +1,32 @@
+.section {
+  padding-block: 0;
+}
+.achievements {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-small);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-small);
+    max-width: 360px;
+    width: calc((100% - var(--spacing-small)) / 2);
+    padding: 70px var(--spacing-small);
+    border-radius: var(--spacing-small);
+    background-color: var(--colour-teal);
+    color: var(--colour-white);
+
+    @media (min-width: 768px) {
+      width: calc((100% - (2 * var(--spacing-small))) / 3);
+    }
+  }
+
+  p {
+    color: var(--colour-light-blue);
+    text-align: center;
+  }
+}

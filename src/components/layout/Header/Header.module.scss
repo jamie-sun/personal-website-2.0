@@ -1,0 +1,77 @@
+.header {
+  color: var(--colour-white);
+  position: fixed;
+  width: 100%;
+  z-index: 10;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerOverlay {
+  backdrop-filter: blur(4px);
+  mix-blend-mode: difference;
+
+  &.headerOverColour {
+    mix-blend-mode: normal;
+    color: var(--colour-black);
+  }
+
+  .logo circle {
+    opacity: 0;
+  }
+  nav {
+    li:after {
+      opacity: 0;
+    }
+  }
+}
+
+.headerMain {
+  .logo path {
+    opacity: 0;
+  }
+  nav {
+    li span {
+      opacity: 0;
+    }
+  }
+}
+
+.logo {
+  height: 55px;
+  width: 55px;
+}
+
+.nav ul {
+  display: flex;
+  gap: 20px;
+
+  li {
+    position: relative;
+    height: 75px;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    font-size: 20px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 5px;
+      background-color: var(--colour-teal);
+      transform: translateX(-50%);
+      transition: width 0.3s ease-in-out;
+    }
+
+    &:hover::after {
+      width: 80%;
+    }
+  }
+}

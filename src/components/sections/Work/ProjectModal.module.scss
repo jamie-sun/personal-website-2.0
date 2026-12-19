@@ -1,0 +1,185 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--colour-black-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: var(--spacing-med);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modalOverlayClosing {
+  animation: fadeOut 0.2s ease-in forwards;
+}
+
+.modal {
+  background: var(--colour-white);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  max-width: 800px;
+  max-height: 800px;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.2s ease-out;
+}
+
+.modalClosing {
+  animation: slideDown 0.2s ease-in forwards;
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  background: var(--colour-white);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--colour-black);
+
+  &:hover {
+    background: var(--colour-light-gray);
+  }
+}
+
+.modalImages {
+  background: var(--colour-light-gray);
+  position: relative;
+  height: 60%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--spacing-med) var(--spacing-med) 0;
+}
+
+.modalDesktop {
+  position: relative;
+  width: 70%;
+  height: 100%;
+}
+
+.modalMobile {
+  position: relative;
+  width: 22%;
+  height: 85%;
+  margin-left: -40px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.projectImage {
+  object-fit: contain;
+}
+
+.modalContent {
+  padding: var(--spacing-med);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xsmall);
+}
+
+.modalTitle {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modalTech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.badge {
+  background: var(--colour-teal);
+  color: var(--colour-white);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.modalDescription {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--spacing-xsmall);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  li {
+    font-size: 16px;
+    padding-left: 20px;
+    position: relative;
+
+    &::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      color: var(--colour-teal);
+    }
+  }
+}
+
+.modalLink {
+  font-size: 16px;
+  color: var(--colour-teal);
+  text-decoration: none;
+  margin-top: var(--spacing-xsmall);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

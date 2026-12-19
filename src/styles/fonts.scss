@@ -1,0 +1,28 @@
+// Larsseit — mirrors the weight/style mapping from the old next/font/local config
+$larsseit-faces: (
+  ("LarsseitThin", 100, normal),
+  ("LarsseitThinItalic", 100, italic),
+  ("LarsseitLight", 300, normal),
+  ("LarsseitLightItalic", 300, italic),
+  ("LarsseitItalic", 400, italic),
+  ("LarsseitMedium", 400, normal),
+  ("LarsseitMediumItalic", 400, italic),
+  ("LarsseitBold", 700, normal),
+  ("LarsseitBoldItalic", 700, italic),
+  ("LarsseitExtraBold", 900, normal),
+  ("LarsseitExtraBoldItalic", 900, italic)
+);
+
+@each $file, $weight, $style in $larsseit-faces {
+  @font-face {
+    font-family: "Larsseit";
+    src: url("/fonts/#{$file}.otf") format("opentype");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+:root {
+  --font-larsseit: "Larsseit";
+}

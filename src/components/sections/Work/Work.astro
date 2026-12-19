@@ -1,0 +1,35 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import projectsData from "@/data/work-projects";
+import ProjectList from "./ProjectList";
+import type { OptimizedImage, Project } from "./types";
+
+// Optimise images at build time (WebP, resized) and hand plain URLs to the React island.
+const optimise = async (src: ImageMetadata, width: number): Promise<OptimizedImage> => {
+  const img = await getImage({ src, width: Math.min(width, src.width), format: "webp" });
+  return {
+    src: img.src,
+    width: Number(img.attributes.width ?? src.width),
+    height: Number(img.attributes.height ?? src.height),
+  };
+};
+
+const projects: Project[] = await Promise.all(
+  projectsData.map(async ({ desktopImage, mobileImage, ...rest }) => ({
+    ...rest,
+    desktopImage: await optimise(desktopImage, 1200),
+    mobileImage: mobileImage ? await optimise(mobileImage, 400) : undefined,
+  })),
+);
+---
+
+<section class="section theme-light">
+  <div class="container">
+    <div class="section-header">
+      <h1>Work</h1>
+      <h4 class="subtitle">Proud to work with the finest brands across Oceania</h4>
+    </div>
+    <ProjectList client:visible projects={projects} />
+  </div>
+</section>

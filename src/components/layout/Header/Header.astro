@@ -1,0 +1,45 @@
+---
+import styles from "./Header.module.scss";
+import Logo from "@/components/icons/Logo";
+import HeaderMenu from "./HeaderMenu.astro";
+---
+
+<!-- Overlay: blended copy of the header that flips to black text over [data-header-dark] elements -->
+<div
+  id="header-overlay"
+  class={`${styles.header} ${styles.headerOverlay}`}
+  data-over-colour-class={styles.headerOverColour}
+>
+  <div class={`container-large ${styles.container}`}>
+    <div class={styles.logoLink} aria-label="Home">
+      <Logo className={styles.logo} />
+    </div>
+    <HeaderMenu />
+  </div>
+</div>
+
+<header class={`teal-shadow ${styles.header} ${styles.headerMain}`}>
+  <div class={`container-large ${styles.container}`}>
+    <a href="/" class={styles.logoLink} aria-label="Home">
+      <Logo className={styles.logo} />
+    </a>
+    <HeaderMenu />
+  </div>
+</header>
+
+<script>
+  const overlay = document.getElementById("header-overlay");
+  if (overlay) {
+    const overClass = overlay.dataset.overColourClass ?? "";
+    const check = () => {
+      const headerHeight = overlay.offsetHeight || 75;
+      const isOver = Array.from(document.querySelectorAll("[data-header-dark]")).some((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top < headerHeight && rect.bottom > 0;
+      });
+      overlay.classList.toggle(overClass, isOver);
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    check();
+  }
+</script>

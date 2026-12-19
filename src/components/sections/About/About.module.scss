@@ -1,0 +1,10 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-small);
+  padding-top: var(--spacing-xxlarge);
+
+  p {
+    width: 70%;
+  }
+}
