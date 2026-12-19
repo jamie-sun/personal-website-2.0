@@ -7,4 +7,12 @@
   p {
     width: 70%;
   }
+
+  @media (max-width: 767px) {
+    padding-top: var(--spacing-med);
+
+    p {
+      width: 100%;
+    }
+  }
 }

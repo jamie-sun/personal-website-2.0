@@ -44,11 +44,20 @@
 .logo {
   height: 55px;
   width: 55px;
+
+  @media (max-width: 767px) {
+    height: 40px;
+    width: 40px;
+  }
 }
 
 .nav ul {
   display: flex;
   gap: 20px;
+
+  @media (max-width: 767px) {
+    gap: 12px;
+  }
 
   li {
     position: relative;
@@ -57,6 +66,10 @@
     place-content: center;
     cursor: pointer;
     font-size: 20px;
+
+    @media (max-width: 767px) {
+      font-size: 15px;
+    }
 
     &::after {
       content: "";

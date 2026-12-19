@@ -25,6 +25,10 @@ body {
 .section {
   width: 100%;
   padding: var(--spacing-xxlarge) var(--spacing-xlarge);
+
+  @media (max-width: 767px) {
+    padding: var(--spacing-lg) var(--spacing-small);
+  }
 }
 
 .theme-dark {
@@ -59,6 +63,10 @@ body {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 var(--spacing-med);
+
+  @media (max-width: 767px) {
+    padding: 0 var(--spacing-small);
+  }
 }
 
 // Utilities

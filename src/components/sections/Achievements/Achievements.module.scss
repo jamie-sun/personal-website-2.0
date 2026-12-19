@@ -16,6 +16,11 @@
     max-width: 360px;
     width: calc((100% - var(--spacing-small)) / 2);
     padding: 70px var(--spacing-small);
+
+    @media (max-width: 767px) {
+      gap: var(--spacing-xsmall);
+      padding: var(--spacing-med) var(--spacing-xsmall);
+    }
     border-radius: var(--spacing-small);
     background-color: var(--colour-teal);
     color: var(--colour-white);
