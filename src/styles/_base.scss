@@ -1,6 +1,14 @@
 html {
-  // Keep in-page anchor targets clear of the fixed header.
   scroll-padding-top: var(--header-height);
+}
+
+// Hide scrollbars everywhere
+* {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 body {

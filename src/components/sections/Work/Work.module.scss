@@ -12,8 +12,19 @@
   position: relative;
   cursor: pointer;
   aspect-ratio: 0.9;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  font: inherit;
 
-  &:hover {
+  &:focus-visible {
+    outline: 2px solid var(--colour-teal);
+    outline-offset: 2px;
+  }
+
+  &:hover,
+  &:focus-visible {
     .projectImage {
       opacity: 1;
       left: 10%;

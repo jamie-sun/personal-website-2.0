@@ -8,6 +8,7 @@ export interface OptimizedImage {
 /** Project shape passed into the React island (must be JSON-serializable). */
 export interface Project {
   name: string;
+  slug: string;
   desktopImage: OptimizedImage;
   mobileImage?: OptimizedImage;
   tech: string[];

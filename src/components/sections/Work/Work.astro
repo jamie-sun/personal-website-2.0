@@ -21,8 +21,9 @@ const work = await getSingleton("work");
 const { heading, subtitle } = work;
 const projects: Project[] = await Promise.all(
   work.projects.map(
-    async ({ name: { name }, url, tech, description, desktopImage, mobileImage }) => ({
+    async ({ name: { name, slug }, url, tech, description, desktopImage, mobileImage }) => ({
       name,
+      slug,
       url: url ?? undefined,
       tech: [...tech],
       description: [...description],
@@ -36,6 +37,6 @@ const projects: Project[] = await Promise.all(
 <section id="projects" class="section theme-light">
   <div class="container">
     <SectionHeader heading={heading} subtitle={subtitle} />
-    <ProjectList client:visible projects={projects} />
+    <ProjectList client:idle projects={projects} />
   </div>
 </section>
