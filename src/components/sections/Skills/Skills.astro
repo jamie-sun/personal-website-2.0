@@ -1,46 +1,46 @@
 ---
-import { Image } from "astro:assets";
-import type { SvgComponent } from "astro/types";
-import styles from "./Skills.module.scss";
+import { getImage } from "astro:assets";
 import { getSingleton, resolveImage } from "@/lib/content";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
+import SkillGrid from "./SkillGrid";
+import type { Skill } from "./types";
 
-// Uploaded SVG icons, keyed by path ("/src/assets/skills/react/icon.svg"), as inline components.
-const svgIcons = import.meta.glob<SvgComponent>("/src/assets/skills/**/*.svg", {
+const svgUrls = import.meta.glob<string>("/src/assets/skills/**/*.svg", {
   eager: true,
+  query: "?url",
   import: "default",
 });
 
 const ICON_SIZE = 50;
+const COLUMNS = 3;
+const MOBILE_COLUMNS = 2;
+const ROWS = 5;
 
-const { heading, subtitle, skills } = await getSingleton("skills");
+const { heading, subtitle, skills: entries } = await getSingleton("skills");
+const skills: Skill[] = await Promise.all(
+  entries.map(async ({ name, icon }) => {
+    const svgUrl = svgUrls[icon];
+    if (svgUrl) return { name: name.name, iconSrc: svgUrl };
+
+    const img = await getImage({
+      src: resolveImage(icon),
+      width: ICON_SIZE,
+      densities: [1, 2],
+      format: "webp",
+    });
+    return { name: name.name, iconSrc: img.src, iconSrcSet: img.srcSet.attribute };
+  }),
+);
 ---
 
 <section id="skills" class="section theme-mid">
   <div class="container">
     <SectionHeader heading={heading} subtitle={subtitle} />
-
-    <div class={styles.skills}>
-      {skills.map(({ name, icon }) => {
-        const Svg = svgIcons[icon];
-        return (
-          <div class={styles.skill}>
-            {Svg ? (
-              <Svg width={ICON_SIZE} height={ICON_SIZE} aria-hidden="true" />
-            ) : (
-              <Image
-                src={resolveImage(icon)}
-                alt=""
-                width={ICON_SIZE}
-                height={ICON_SIZE}
-                densities={[1, 2]}
-                class={styles.iconImage}
-              />
-            )}
-            <span class={styles.skillName}>{name.name}</span>
-          </div>
-        );
-      })}
-    </div>
+    <SkillGrid
+      client:visible
+      skills={skills}
+      visibleCount={COLUMNS * ROWS}
+      mobileVisibleCount={MOBILE_COLUMNS * ROWS}
+    />
   </div>
 </section>

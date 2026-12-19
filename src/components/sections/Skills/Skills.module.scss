@@ -1,25 +1,68 @@
 .skills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-xsmall);
   background-color: var(--colour-white);
   border-radius: var(--spacing-small);
   padding: var(--spacing-med);
   margin-top: var(--spacing-med);
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--spacing-small) var(--spacing-xsmall);
+  }
 }
 
 .skill {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--spacing-small);
   padding: var(--spacing-xsmall);
-  width: calc((100% - (2 * var(--spacing-small))) / 3);
+  justify-self: center;
+  width: min(100%, 11rem);
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: var(--spacing-xsmall);
+    text-align: center;
+  }
 }
 
-// Raster (PNG/JPG/WebP) icons: fit inside the 50px box without distortion
-.iconImage {
+.desktopOnly {
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.icon {
   width: 50px;
   height: 50px;
   object-fit: contain;
+
+  @media (max-width: 767px) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.leaving {
+  animation: fade-down-out 350ms ease-in forwards;
+}
+
+.entering {
+  animation: fade-up-in 350ms ease-out;
+}
+
+@keyframes fade-down-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
