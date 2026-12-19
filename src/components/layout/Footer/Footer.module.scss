@@ -1,6 +1,54 @@
 .footer {
   p {
+    font-size: 18px;
     color: var(--colour-gray);
     text-align: center;
+
+    @media (max-width: 767px) {
+      font-size: 14px;
+    }
+  }
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-small);
+  margin-bottom: var(--spacing-lg);
+
+  @media (max-width: 767px) {
+    margin-bottom: var(--spacing-med);
+  }
+
+  .social {
+    display: block;
+    color: var(--colour-white);
+    border-radius: 50%;
+    transition: color 0.2s ease;
+  }
+
+  a.social {
+    &:hover,
+    &:focus-visible {
+      color: var(--colour-teal);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--colour-teal);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+
+  @media (max-width: 767px) {
+    width: 40px;
+    height: 40px;
   }
 }

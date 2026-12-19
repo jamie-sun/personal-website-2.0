@@ -1,0 +1,26 @@
+{
+  "socials": [
+    {
+      "name": {
+        "name": "GitHub",
+        "slug": "github"
+      },
+      "icon": "/src/assets/socials/github/icon.svg",
+      "link": "https://github.com/jamie-sun"
+    },
+    {
+      "name": {
+        "name": "LinkedIn",
+        "slug": "linkedin"
+      },
+      "icon": "/src/assets/socials/linkedin/icon.svg"
+    },
+    {
+      "name": {
+        "name": "Email",
+        "slug": "email"
+      },
+      "icon": "/src/assets/socials/email/icon.svg"
+    }
+  ]
+}

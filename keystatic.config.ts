@@ -21,7 +21,7 @@ export default config({
   ui: {
     brand: { name: "Portfolio" },
     navigation: {
-      "Page sections": ["hero", "about", "achievements", "work", "skills", "experience"],
+      "Page sections": ["hero", "about", "achievements", "work", "skills", "experience", "footer"],
       Site: ["settings"],
     },
   },
@@ -34,7 +34,7 @@ export default config({
       schema: {
         name: fields.text({
           label: "Your name",
-          description: "Shown in the hero and footer",
+          description: "Shown in the hero and the footer copyright",
           validation: { isRequired: true },
         }),
         seoTitle: fields.text({
@@ -211,6 +211,42 @@ export default config({
             itemLabel: (props) =>
               [props.fields.company.value, props.fields.role.value].filter(Boolean).join(" · ") ||
               "Job",
+          },
+        ),
+      },
+    }),
+
+    footer: singleton({
+      label: "Footer",
+      path: "src/content/footer",
+      format: json,
+      schema: {
+        socials: fields.array(
+          fields.object({
+            name: fields.slug({
+              name: {
+                label: "Name",
+                validation: { isRequired: true },
+              },
+              slug: {
+                label: "Slug",
+              },
+            }),
+            icon: fields.image({
+              label: "Icon",
+              description: "SVG only.",
+              directory: "src/assets",
+              publicPath: "/src/assets/",
+              validation: { isRequired: true },
+            }),
+            link: fields.text({
+              label: "Link",
+            }),
+          }),
+          {
+            label: "Links",
+            slugField: "name",
+            itemLabel: (props) => props.fields.name.value.name || "Link",
           },
         ),
       },

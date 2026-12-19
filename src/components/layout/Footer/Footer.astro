@@ -2,12 +2,53 @@
 import styles from "./Footer.module.scss";
 import { getSingleton } from "@/lib/content";
 
+const svgUrls = import.meta.glob<string>("/src/assets/socials/**/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
 const { name } = await getSingleton("settings");
+const { socials } = await getSingleton("footer");
 const year = new Date().getFullYear();
+
+const items = socials.map(({ name: { name: label }, icon, link }) => {
+  const maskUrl = svgUrls[icon] as string | undefined;
+  if (!maskUrl) throw new Error(`Footer icon for "${label}" must be an SVG: ${icon}`);
+  return { label, href: link || undefined, maskUrl };
+});
 ---
 
 <section class={`section theme-dark ${styles.footer}`}>
   <div class="container">
+    {items.length > 0 && (
+      <ul class={styles.socials}>
+        {items.map(({ label, href, maskUrl }) => {
+          const image = (
+            <span class={styles.icon} style={`--icon: url("${maskUrl}")`} aria-hidden="true" />
+          );
+          return (
+            <li>
+              {href ? (
+                <a
+                  class={styles.social}
+                  href={href}
+                  aria-label={label}
+                  target={href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                >
+                  {image}
+                </a>
+              ) : (
+                <span class={styles.social} role="img" aria-label={label}>
+                  {image}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )}
     <p>
       © {year} {name}
     </p>
